@@ -1,0 +1,721 @@
+/* ============================================================
+   Qyin Liquid Glass 3.0.1 — Neutral Optical Crystal Surface System
+   & Curated 3-Motion Language (Emil Design Eng)
+
+   Key Chromium Backdrop-Root Rule:
+   `.qg-host` sets `isolation: isolate`, which creates a Backdrop Root.
+   Therefore, `backdrop-filter` lives directly on the floating host element
+   (so Chromium genuinely blurs live A4 paper & text behind it), while
+   QyinGlass's `.qg-lens` renders neutral specular bevel rims (::after)
+   and pointer glint — cleanly stripped of vendor cyan-blue tint washes.
+   ============================================================ */
+
+.liquid-glass {
+  background: var(--pw-glass-bg);
+  backdrop-filter: blur(18px) saturate(185%) brightness(1.02);
+  -webkit-backdrop-filter: blur(18px) saturate(185%) brightness(1.02);
+  box-shadow: var(--pw-glass-specular), 0 0 0 0.5px var(--pw-glass-rim), var(--pw-glass-shadow);
+}
+
+.liquid-glass-dialog {
+  background: var(--pw-glass-bg-dialog);
+  backdrop-filter: blur(22px) saturate(185%) brightness(1.02);
+  -webkit-backdrop-filter: blur(22px) saturate(185%) brightness(1.02);
+  box-shadow: var(--pw-glass-specular), 0 0 0 0.5px var(--pw-glass-rim), var(--pw-glass-shadow);
+}
+
+.liquid-glass-strong {
+  background: var(--pw-glass-bg-strong);
+  backdrop-filter: blur(22px) saturate(185%) brightness(1.01);
+  -webkit-backdrop-filter: blur(22px) saturate(185%) brightness(1.01);
+  box-shadow: var(--pw-glass-specular), 0 0 0 0.5px var(--pw-glass-rim), var(--pw-glass-shadow);
+}
+
+.liquid-glass-pill {
+  background: var(--pw-glass-pill-bg);
+  backdrop-filter: blur(18px) saturate(185%) brightness(1.02);
+  -webkit-backdrop-filter: blur(18px) saturate(185%) brightness(1.02);
+  border-radius: var(--pw-r-pill);
+  box-shadow: var(--pw-glass-specular), 0 0 0 0.5px var(--pw-glass-rim), var(--pw-glass-shadow-sm);
+}
+
+/* Harmonize QyinGlass keyboard focus outline with global editorial focus ring */
+.qg-host:focus-visible,
+.qg-host:has(> input:focus-visible) {
+  outline: 2px solid var(--pw-accent-border);
+  outline-offset: 2px;
+}
+
+/* Purge vendor cyan-blue washes on adaptive 'light' tier fallback (.qg-lite) too */
+.qg-lens.qg-lite:not(.qg-rendered) {
+  background-image: linear-gradient(
+    var(--qg-angle, 145deg),
+    rgba(255, 253, 248, calc(0.2 * var(--qg-shine, 0.56))),
+    transparent 55%
+  ) !important;
+  background-color: transparent !important;
+  outline: 1px solid var(--pw-glass-rim) !important;
+}
+
+/* Purge vendor cyan-blue gradient washes from .qg-lens panels; keep pure neutral optics */
+.qg-host.qg-surface > .qg-lens.qg-panel:not(.qg-rendered) {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: radial-gradient(
+    ellipse at var(--qg-hotx, 50%) var(--qg-hoty, 50%),
+    rgba(255, 253, 248, calc(0.18 * var(--qg-heat, 0))),
+    transparent 68%
+  ) !important;
+  box-shadow: none !important;
+}
+
+/* Refined neutral prismatic bevel rim (::after) — zero cold cyan cast */
+.qg-host.qg-surface > .qg-lens.qg-panel:not(.qg-rendered)::after {
+  padding: 1px;
+  opacity: 0.78;
+}
+
+.qg-host.qg-surface[data-glass-tone="light"] > .qg-lens.qg-panel:not(.qg-rendered)::after {
+  background: linear-gradient(
+    var(--qg-angle, 145deg),
+    rgba(255, 255, 255, 0.94) 0%,
+    rgba(255, 253, 248, 0.34) 36%,
+    rgba(30, 26, 20, 0.1) 58%,
+    rgba(255, 253, 248, 0.52) 82%,
+    rgba(255, 255, 255, 0.92) 100%
+  );
+}
+
+.qg-host.qg-surface[data-glass-tone="dark"] > .qg-lens.qg-panel:not(.qg-rendered)::after {
+  background: linear-gradient(
+    var(--qg-angle, 145deg),
+    rgba(255, 252, 245, 0.28) 0%,
+    rgba(255, 252, 245, 0.1) 36%,
+    rgba(10, 11, 14, 0.24) 58%,
+    rgba(255, 252, 245, 0.12) 82%,
+    rgba(255, 252, 245, 0.22) 100%
+  );
+}
+
+/* Docked App Chrome & Sidebars (clean frosted glass, single hairline border) */
+.frosted-chrome {
+  background: var(--pw-chrome-bg);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+}
+
+.frosted-panel {
+  background: var(--pw-panel-bg);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+}
+
+/* Motion #2: Trigger-Anchored Pop-in (scale(0.96) + opacity, 180ms --ease-out) */
+@keyframes pw-pop-down {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pw-pop-up {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pw-pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-float-in {
+  animation: pw-pop-up 180ms var(--ease-out) backwards;
+}
+
+.animate-float-in-up {
+  animation: pw-pop-down 180ms var(--ease-out) backwards;
+}
+
+.animate-pop-in {
+  animation: pw-pop-in 180ms var(--ease-out) backwards;
+}
+
+.origin-top {
+  transform-origin: top center;
+}
+
+.origin-bottom {
+  transform-origin: bottom center;
+}
+
+.origin-top-left {
+  transform-origin: top left;
+}
+
+.origin-top-right {
+  transform-origin: top right;
+}
+
+.origin-bottom-left {
+  transform-origin: bottom left;
+}
+
+/* Conic-Gradient Luminous Ring Marquee (Prussian Sapphire → Celadon → Warm Gold) */
+@keyframes pw-ring-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.luminous-ring-spin {
+  animation: pw-ring-spin 0.9s linear infinite;
+}
+
+.luminous-ring-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.luminous-ring {
+  position: relative;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    var(--pw-ring-c1) 0deg,
+    var(--pw-ring-c2) 125deg,
+    var(--pw-ring-c3) 235deg,
+    transparent 310deg,
+    var(--pw-ring-c1) 360deg
+  );
+  animation: pw-ring-spin 1.15s linear infinite;
+  -webkit-mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - var(--pw-ring-thickness, 2.5px)),
+    #000 calc(100% - var(--pw-ring-thickness, 2.5px) + 0.5px)
+  );
+  mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - var(--pw-ring-thickness, 2.5px)),
+    #000 calc(100% - var(--pw-ring-thickness, 2.5px) + 0.5px)
+  );
+}
+
+.luminous-ring-glow {
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    var(--pw-ring-c1),
+    var(--pw-ring-c2),
+    var(--pw-ring-c3),
+    var(--pw-ring-c1)
+  );
+  filter: blur(6px);
+  opacity: 0.24;
+  animation: pw-ring-spin 1.8s linear infinite;
+  pointer-events: none;
+}
+
+.luminous-ring-track {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: var(--pw-ring-thickness, 2.5px) solid var(--pw-ring-track);
+  pointer-events: none;
+}
+
+.marquee-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 2px;
+}
+
+.marquee-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.marquee-label {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--pw-text-primary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.marquee-sub {
+  font-size: 11px;
+  color: var(--pw-text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+.capsule-compacting {
+  box-shadow:
+    0 0 0 2px var(--pw-accent-soft),
+    var(--pw-glass-shadow-sm) !important;
+}
+
+/* ============================================================
+   Motion #1: Fluid Sliding Glass Tabs (QyinGlass.tabs)
+   NOTE: Never put CSS `transition: color` on .qg-tabs buttons!
+   QyinGlass.tabs clones computed button colors synchronously on
+   theme/tab updates; a CSS color transition would cause stale ink.
+   ============================================================ */
+.mode-toggle-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 2px;
+  border-radius: var(--pw-r-pill);
+  background: var(--pw-surface-subtle);
+  border: 1px solid var(--pw-border-subtle);
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.mode-toggle-btn {
+  position: relative;
+  border: none;
+  background: transparent;
+  height: 22px;
+  padding: 0 11px;
+  border-radius: var(--pw-r-pill);
+  font-size: 11px;
+  line-height: 1;
+  font-weight: 500;
+  color: var(--pw-text-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mode-toggle-btn:hover {
+    color: var(--pw-text-primary);
+  }
+}
+
+.mode-toggle-btn.active {
+  color: var(--pw-accent);
+  font-weight: 600;
+}
+
+.mode-toggle-btn.active-manuscript {
+  color: var(--pw-text-primary);
+  font-weight: 600;
+}
+
+.mode-toggle-pill:not(.qg-tabs) .mode-toggle-btn.active,
+.mode-toggle-pill:not(.qg-tabs) .mode-toggle-btn.active-manuscript {
+  background: var(--pw-glass-pill-active-bg);
+  box-shadow: var(--pw-glass-pill-active-shadow);
+}
+
+/* Concentric compact variant inside 12px .pw-ai-input-row (8px outer / 2px pad -> 6px pill) */
+.mode-toggle-pill.mode-toggle-compact {
+  border-radius: var(--pw-r-sm);
+  height: 28px;
+  padding: 2px;
+}
+
+.mode-toggle-pill.mode-toggle-compact .mode-toggle-btn {
+  border-radius: var(--pw-r-xs);
+  padding: 0 10px;
+}
+
+/* Panel Header Segmented Control — Exact Concentric 12px outer / 3px pad -> 9px inner pill */
+.segmented-control {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 3px;
+  border-radius: var(--pw-r-md);
+  background: var(--pw-surface-subtle);
+  border: 1px solid var(--pw-border-subtle);
+  gap: 2px;
+  height: 34px;
+}
+
+.segmented-btn {
+  position: relative;
+  border: none;
+  background: transparent;
+  border-radius: 9px;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--pw-text-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .segmented-btn:hover {
+    color: var(--pw-text-primary);
+  }
+}
+
+.segmented-btn.active {
+  color: var(--pw-accent);
+  font-weight: 600;
+}
+
+.segmented-control:not(.qg-tabs) .segmented-btn.active {
+  background: var(--pw-surface-elevated);
+  box-shadow: 0 1px 3px rgba(26, 23, 18, 0.09);
+}
+
+/* QyinGlass.tabs Track & Moving Neutral Crystal Pill Refinement (zero cyan cast!) */
+.qg-tabs.segmented-control {
+  --qg-radius: 9px;
+  background: var(--pw-surface-subtle);
+}
+
+.qg-tabs.segmented-control > .qg-lens.qg-base {
+  box-shadow: none;
+  background: transparent !important;
+  border-radius: var(--pw-r-md);
+}
+
+.qg-tabs.segmented-control > .qg-lens.qg-base::after {
+  opacity: 0;
+}
+
+.qg-tabs.segmented-control > .qg-lens.qg-pill:not(.qg-rendered) {
+  border-radius: 9px;
+  background: rgba(255, 254, 251, 0.92) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    0 1px 3px rgba(26, 22, 16, 0.09),
+    0 0 0 0.5px rgba(34, 29, 22, 0.09) !important;
+}
+
+.qg-tabs.segmented-control > .qg-lens.qg-pill:not(.qg-rendered)::after {
+  padding: 1px;
+  opacity: 0.55;
+  background: linear-gradient(
+    var(--qg-angle, 145deg),
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(255, 253, 248, 0.25) 45%,
+    rgba(38, 32, 24, 0.08) 100%
+  );
+}
+
+:root[data-theme="host"][data-host-theme="dark"] .qg-tabs.segmented-control > .qg-lens.qg-pill:not(.qg-rendered) {
+  background: rgba(255, 252, 246, 0.115) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 252, 245, 0.2),
+    0 1px 4px rgba(0, 0, 0, 0.3),
+    0 0 0 0.5px rgba(255, 252, 245, 0.12) !important;
+}
+
+:root[data-theme="host"][data-host-theme="dark"] .qg-tabs.segmented-control > .qg-lens.qg-pill:not(.qg-rendered)::after {
+  padding: 1px;
+  opacity: 0.42;
+  background: linear-gradient(
+    var(--qg-angle, 145deg),
+    rgba(255, 252, 245, 0.3) 0%,
+    rgba(255, 252, 245, 0.06) 48%,
+    rgba(255, 252, 245, 0.14) 100%
+  );
+}
+
+.qg-tabs.mode-toggle-pill {
+  --qg-radius: 999px;
+  background: var(--pw-surface-subtle);
+}
+
+.qg-tabs.mode-toggle-pill.mode-toggle-compact {
+  --qg-radius: 6px;
+}
+
+.qg-tabs.mode-toggle-pill > .qg-lens.qg-base {
+  box-shadow: none;
+  background: transparent !important;
+}
+
+.qg-tabs.mode-toggle-pill > .qg-lens.qg-base::after {
+  opacity: 0;
+}
+
+.qg-tabs.mode-toggle-pill > .qg-lens.qg-pill:not(.qg-rendered) {
+  border-radius: var(--qg-radius, 999px);
+  background: var(--pw-glass-pill-active-bg) !important;
+  box-shadow: var(--pw-glass-pill-active-shadow) !important;
+}
+
+.qg-tabs.mode-toggle-pill > .qg-lens.qg-pill:not(.qg-rendered)::after {
+  opacity: 0.35;
+  background: linear-gradient(
+    var(--qg-angle, 145deg),
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0.14) 55%,
+    rgba(255, 255, 255, 0.4) 100%
+  );
+}
+
+/* ============================================================
+   Motion #3: Tactile Press Buttons (140ms --ease-out)
+   ============================================================ */
+.glass-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 1px solid var(--pw-border);
+  background: var(--pw-surface-elevated);
+  color: var(--pw-text-primary);
+  border-radius: var(--pw-r-sm);
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 140ms var(--ease-out), border-color 140ms var(--ease-out),
+    transform 140ms var(--ease-out), color 140ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .glass-btn:hover:not(:disabled) {
+    background: var(--pw-surface-hover);
+    border-color: var(--pw-border-strong);
+  }
+}
+
+.glass-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* QyinGlass.button already drives tactile spring press — prevent host double-transform */
+.qg-host.qg-button:active:not(:disabled) {
+  transform: none;
+}
+
+.glass-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.glass-btn-primary {
+  background: var(--pw-accent);
+  color: var(--pw-text-inverse);
+  border-color: transparent;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .glass-btn-primary:hover:not(:disabled) {
+    background: var(--pw-accent-hover);
+    border-color: transparent;
+  }
+}
+
+.qg-host.qg-button.glass-btn-primary:not(.qg-bare) {
+  background: var(--pw-accent);
+  color: var(--pw-text-inverse);
+  box-shadow: 0 1px 2px rgba(26, 23, 18, 0.16), 0 6px 14px -4px var(--pw-accent-glow);
+}
+
+.qg-host.qg-button.glass-btn-primary > .qg-lens:not(.qg-rendered) {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  background: transparent !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
+}
+
+.qg-host.qg-button.glass-btn-primary > .qg-lens:not(.qg-rendered)::after {
+  opacity: 0.22;
+  background: linear-gradient(
+    var(--qg-angle, 145deg),
+    rgba(255, 255, 255, 0.65) 0%,
+    transparent 55%,
+    rgba(255, 255, 255, 0.3) 100%
+  );
+}
+
+/* Bottom-Left Floating Model Capsule — host owns real backdrop-filter; QyinGlass owns spring press & neutral rim */
+.qg-host.qg-button.pw-model-capsule:not(.qg-bare) {
+  background: var(--pw-glass-pill-bg);
+  backdrop-filter: blur(18px) saturate(185%) brightness(1.02);
+  -webkit-backdrop-filter: blur(18px) saturate(185%) brightness(1.02);
+  box-shadow:
+    var(--pw-glass-specular),
+    0 0 0 0.5px var(--pw-glass-rim),
+    var(--pw-glass-shadow-sm);
+}
+
+.qg-host.qg-button.pw-model-capsule > .qg-lens:not(.qg-rendered) {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.qg-host.qg-button.pw-model-capsule[data-glass-tone="light"] > .qg-lens:not(.qg-rendered)::after {
+  opacity: 0.65;
+  background: linear-gradient(
+    var(--qg-angle, 145deg),
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(255, 253, 248, 0.25) 45%,
+    rgba(30, 26, 20, 0.1) 100%
+  );
+}
+
+.qg-host.qg-button.pw-model-capsule[data-glass-tone="dark"] > .qg-lens:not(.qg-rendered)::after {
+  opacity: 0.45;
+  background: linear-gradient(
+    var(--qg-angle, 145deg),
+    rgba(255, 252, 245, 0.28) 0%,
+    rgba(255, 252, 245, 0.08) 48%,
+    rgba(255, 252, 245, 0.18) 100%
+  );
+}
+
+/* Crisp Luminous QyinGlass.switch & QyinGlass.slider Controls (Proportioned & Neutral) */
+.qg-switch .qg-bar {
+  background: rgba(38, 32, 24, 0.17);
+  box-shadow: inset 0 1px 2px rgba(26, 23, 18, 0.12);
+  transition: background-color 180ms var(--ease-out);
+}
+
+:root[data-theme="host"][data-host-theme="dark"] .qg-switch .qg-bar {
+  background: rgba(255, 252, 245, 0.18);
+}
+
+.qg-switch:has(> input:checked) .qg-bar {
+  background: var(--pw-accent);
+}
+
+.qg-switch .qg-thumb {
+  background: rgba(255, 255, 255, 0.96) !important;
+  outline: none !important;
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    0 0 0 0.5px rgba(0, 0, 0, 0.08) !important;
+}
+
+.qg-switch .qg-thumb::after {
+  opacity: 0.35;
+  background: linear-gradient(
+    var(--qg-angle, 145deg),
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(255, 253, 248, 0.22) 52%,
+    rgba(30, 26, 20, 0.08) 100%
+  ) !important;
+}
+
+/* Proportioned neutral crystal droplet slider thumb (zero cyan-plastic bulk) */
+.qg-slider .qg-bar {
+  background: var(--qg-track);
+  box-shadow: inset 0 1px 2px rgba(26, 22, 16, 0.1);
+}
+
+.qg-slider .qg-thumb:not(.qg-rendered) {
+  -webkit-backdrop-filter: blur(6px) saturate(160%);
+  backdrop-filter: blur(6px) saturate(160%);
+  background: rgba(255, 254, 251, 0.94) !important;
+  outline: none !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    0 1px 4px rgba(20, 18, 14, 0.2),
+    0 0 0 0.5px rgba(30, 26, 20, 0.14) !important;
+}
+
+.qg-slider .qg-thumb:not(.qg-rendered)::after {
+  opacity: 0.4;
+  background: linear-gradient(
+    var(--qg-angle, 145deg),
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(255, 253, 248, 0.2) 55%,
+    rgba(30, 26, 20, 0.08) 100%
+  );
+}
+
+:root[data-theme="host"][data-host-theme="dark"] .qg-slider .qg-thumb:not(.qg-rendered) {
+  background: rgba(238, 236, 230, 0.92) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 2px 7px rgba(0, 0, 0, 0.42),
+    0 0 0 0.5px rgba(255, 252, 245, 0.28) !important;
+}
+
+.glass-btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--pw-text-secondary);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .glass-btn-ghost:hover:not(:disabled) {
+    background: var(--pw-surface-hover);
+    color: var(--pw-text-primary);
+  }
+}
+
+.glass-btn-danger {
+  color: var(--pw-danger);
+  background: var(--pw-danger-soft);
+  border-color: var(--pw-danger-border);
+}
+
+/* Reduced motion: gentle opacity-only fallback */
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-in,
+  .animate-float-in-up,
+  .animate-pop-in {
+    animation: pw-fade-only 150ms linear both;
+  }
+
+  .luminous-ring,
+  .luminous-ring-glow,
+  .luminous-ring-spin {
+    animation-duration: 3.6s;
+  }
+
+  .glass-btn:active:not(:disabled) {
+    transform: none;
+  }
+}
+
+@keyframes pw-fade-only {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
