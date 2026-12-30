@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="pw-sheet" x1="22" y1="16" x2="102" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDFBF7"/>
+      <stop offset="100%" stop-color="#EAE4D7"/>
+    </linearGradient>
+    <linearGradient id="pw-accent" x1="72" y1="22" x2="108" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B6EA5"/>
+      <stop offset="100%" stop-color="#1E4674"/>
+    </linearGradient>
+    <linearGradient id="pw-nib" x1="60" y1="48" x2="106" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#28588E"/>
+      <stop offset="100%" stop-color="#173459"/>
+    </linearGradient>
+    <filter id="pw-shadow" x="14" y="10" width="98" height="114" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#101828" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <!-- A4 academic paper sheet (~10% safe margin inside 128x128) -->
+  <g filter="url(#pw-shadow)">
+    <path d="M26 20C26 16.686 28.686 14 32 14H74L98 38V106C98 109.314 95.314 112 92 112H32C28.686 112 26 109.314 26 106V20Z" fill="url(#pw-sheet)" stroke="#23374D" stroke-width="3.5" stroke-linejoin="round"/>
+    <!-- Folded corner -->
+    <path d="M74 14V32C74 35.314 76.686 38 80 38H98" fill="#D9D0BE" stroke="#23374D" stroke-width="3.2" stroke-linejoin="round"/>
+  </g>
+  <!-- Crisp academic typography lines -->
+  <rect x="38" y="34" width="26" height="5" rx="2.5" fill="#23374D"/>
+  <rect x="38" y="48" width="44" height="4" rx="2" fill="#4E647A"/>
+  <rect x="38" y="59" width="38" height="4" rx="2" fill="#4E647A"/>
+  <rect x="38" y="70" width="31" height="4" rx="2" fill="#4E647A"/>
+  <!-- Superscript citation badge [1] -->
+  <rect x="38" y="84" width="24" height="14" rx="7" fill="url(#pw-accent)"/>
+  <circle cx="46" cy="91" r="2.2" fill="#FFFFFF"/>
+  <path d="M51 87.5V94.5M51 87.5L49 89" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Fountain pen nib overlay (high contrast on light & dark backgrounds) -->
+  <g transform="translate(0, 2)">
+    <path d="M105 56C108.5 59.5 108.5 65 105 68.5L81.5 92L64 96.5L68.5 79L92 55.5C95.5 52 101 52 105 56Z" fill="url(#pw-nib)" stroke="#F8FAFC" stroke-width="3.2" stroke-linejoin="round"/>
+    <path d="M64 96.5L78 82.5" stroke="#E2EBF5" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="80.5" cy="80" r="3" fill="#F8FAFC"/>
+  </g>
+  <!-- Luminous AI spark dot -->
+  <path d="M96 22L98.3 27.7L104 30L98.3 32.3L96 38L93.7 32.3L88 30L93.7 27.7L96 22Z" fill="#D49A2A" stroke="#FFFDF7" stroke-width="1.6" stroke-linejoin="round"/>
+</svg>
