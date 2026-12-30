@@ -1,0 +1,12 @@
+node_modules/
+.tmp/
+*.log
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+.DS_Store
+Thumbs.db
+bridge.json
+.env
+.env.*
+coverage/

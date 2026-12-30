@@ -1,0 +1,16 @@
+{
+  "name": "agy-paper-workbench",
+  "displayName": "论文工作台",
+  "version": "1.0.0",
+  "description": "面向中文学术论文写作的原生 Word 仿真工作台：永久绑定 Antigravity 单会话、本地 Zotero 文献库藏零造句溯源、中文文风基因卡模拟与 GB/T 7714-2015 引文排版。",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "打开论文工作台",
+    "在论文工作台继续撰写并核对 Zotero 文献",
+    "打开论文工作台配置目标期刊文风基因卡"
+  ],
+  "author": {
+    "name": "agy-paper-workbench"
+  },
+  "repository": "https://github.com/flashp0int-hub/agy-paper-workbench"
+}
