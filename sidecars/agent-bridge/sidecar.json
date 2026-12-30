@@ -1,0 +1,9 @@
+{
+  "command": "node",
+  "args": [
+    "../../dist/sidecar.mjs",
+    "--data-dir=${PLUGIN_DATA}"
+  ],
+  "restart_policy": "always",
+  "display_name": "论文工作台 AI 会话桥接"
+}
